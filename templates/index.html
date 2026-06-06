@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Education Pal - Learn Smarter, Learn Better</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: false });</script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .upload-section {
+            text-align: center;
+        }
+
+        .upload-section h2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 60px 20px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .upload-area:hover {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+        }
+
+        .upload-area.dragover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            border-color: #764ba2;
+        }
+
+        .upload-icon {
+            width: 80px;
+            height: 80px;
+            stroke: #667eea;
+            margin: 0 auto 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            margin: 10px 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .content-display {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .quiz-question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .quiz-option {
+            padding: 12px 20px;
+            margin: 8px 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .quiz-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .flashcard {
+            perspective: 1000px;
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front,
+        .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            font-size: 1.2em;
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flip-hint {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 0.7em;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .score-display.red {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+        }
+
+        .score-display.yellow {
+            background: linear-gradient(135deg, #ffd54f, #ffc107);
+            color: #333;
+        }
+
+        .score-display.orange {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+
+        .score-display.green {
+            background: linear-gradient(135deg, #4caf50, #388e3c);
+        }
+
+        .score-display h2 {
+            font-size: 3em;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: scaleIn 0.4s ease;
+            position: relative;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .modal-header {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+
+        .visual-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .visual-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.3em;
+        }
+
+        .visual-card .visual-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .mermaid-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .mermaid-container.zoomable {
+            cursor: zoom-in;
+            transition: all 0.3s ease;
+        }
+
+        .mermaid-container.zoomable:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .mermaid {
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        .mermaid .section {
+            border: 3px solid !important;
+            border-radius: 8px !important;
+            padding: 15px !important;
+            min-height: 80px !important;
+            min-width: 150px !important;
+        }
+
+        .mermaid .section0 {
+            border-color: #1565c0 !important;
+        }
+
+        .mermaid .section1 {
+            border-color: #e65100 !important;
+        }
+
+        .mermaid .section2 {
+            border-color: #6a1b9a !important;
+        }
+
+        .mermaid .section3 {
+            border-color: #2e7d32 !important;
+        }
+
+        .mermaid .section4 {
+            border-color: #c2185b !important;
+        }
+
+        .mermaid .section5 {
+            border-color: #00796b !important;
+        }
+
+        .mermaid .section6 {
+            border-color: #f57f17 !important;
+        }
+
+        .mermaid .section7 {
+            border-color: #e65100 !important;
+        }
+
+        .mermaid .section8 {
+            border-color: #512da8 !important;
+        }
+
+        .mermaid .section9 {
+            border-color: #388e3c !important;
+        }
+
+        .mermaid .section10 {
+            border-color: #d84315 !important;
+        }
+
+        .mermaid .section11 {
+            border-color: #00796b !important;
+        }
+
+        .mermaid .section text {
+            font-size: 18px !important;
+            font-weight: 500 !important;
+        }
+
+        .mermaid .mindmap-node {
+            border: 3px solid #1565c0 !important;
+            border-radius: 8px !important;
+            padding: 20px !important;
+            min-width: 180px !important;
+            min-height: 60px !important;
+        }
+
+        .mermaid .mindmap-node text,
+        .mermaid .nodeLabel {
+            font-size: 20px !important;
+            font-weight: 500 !important;
+        }
+
+        .mermaid .mindmap-node.root {
+            min-width: 250px !important;
+            min-height: 80px !important;
+            font-size: 24px !important;
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .image-placeholder svg {
+            width: 60px;
+            height: 60px;
+            stroke: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .visual-image {
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .visual-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .success-message {
+            color: #10b981;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .visual-selector {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .visual-selector h3 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+        }
+
+        .visual-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .visual-type-btn {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 20px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95em;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .visual-type-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .visual-type-btn.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .visual-type-btn.generated {
+            border-color: #10b981;
+            background: linear-gradient(135deg,
+                    rgba(16, 185, 129, 0.12),
+                    rgba(16, 185, 129, 0.06));
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.15),
+                0 6px 20px rgba(16, 185, 129, 0.25);
+        }
+
+        .visual-type-btn.generated::after {
+            content: '✓';
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: #10b981;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .visual-type-btn {
+            position: relative;
+        }
+
+        .visual-type-btn svg {
+            width: 40px;
+            height: 40px;
+            stroke: #667eea;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .visual-type-btn.selected svg {
+            stroke: #764ba2;
+        }
+
+        .visual-results {
+            display: none;
+        }
+
+        .visual-results.active {
+            display: block;
+        }
+
+        .visual-fullscreen-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+            cursor: zoom-out;
+            overflow: auto;
+        }
+
+        .visual-fullscreen-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .visual-fullscreen-content {
+            width: auto;
+            max-width: none;
+            height: auto;
+            background: transparent;
+            position: relative;
+            cursor: default;
+            transform-origin: center;
+        }
+
+        .visual-fullscreen-content .mermaid-container {
+            background: white;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(1.8);
+            cursor: default;
+        }
+
+        .visual-fullscreen-content .mermaid {
+            min-width: 800px;
+        }
+
+        .visual-fullscreen-close {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 2.5em;
+            cursor: pointer;
+            color: #333;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            z-index: 2001;
+            font-weight: bold;
+        }
+
+        .visual-fullscreen-close:hover {
+            background: #f44336;
+            color: white;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .mermaid-container-fullscreen {
+            cursor: default;
+            transform: none !important;
+        }
+
+        .mermaid-container-fullscreen:hover {
+            transform: none !important;
+        }
+
+        /* Emoji Rain Animation */
+        .emoji-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .emoji-particle {
+            position: absolute;
+            font-size: 50px;
+            animation: fall linear forwards;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .game-selector {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .game-selector h3 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+        }
+
+        .game-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .game-type-btn {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 20px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95em;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .game-type-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .game-type-btn svg {
+            width: 40px;
+            height: 40px;
+            stroke: #667eea;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* Word Search Grid */
+        .word-search-grid {
+            display: inline-grid;
+            gap: 2px;
+            background: #667eea;
+            padding: 5px;
+            border-radius: 10px;
+            margin: 20px auto;
+        }
+
+        .word-search-cell {
+            width: 35px;
+            height: 35px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+        .word-search-cell:hover {
+            background: #e3f2fd;
+        }
+
+        .word-search-cell.selected {
+            background: #4caf50;
+            color: white;
+        }
+
+        .word-search-cell.found {
+            background: #ffd54f;
+            color: #333;
+        }
+
+        .word-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .word-item {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .word-item.found {
+            background: #c8e6c9;
+            border-left-color: #4caf50;
+            text-decoration: line-through;
+        }
+
+        /* N-Queens Board */
+        .nqueens-board {
+            display: inline-grid;
+            gap: 2px;
+            background: #667eea;
+            padding: 5px;
+            border-radius: 10px;
+            margin: 20px auto;
+        }
+
+        .nqueens-cell {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 32px;
+            transition: all 0.2s ease;
+        }
+
+        .nqueens-cell.white {
+            background: #f0f0f0;
+        }
+
+        .nqueens-cell.black {
+            background: #d0d0d0;
+        }
+
+        .nqueens-cell:hover {
+            background: #e3f2fd;
+        }
+
+        .nqueens-cell.error {
+            background: #ffcdd2 !important;
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        .concept-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .concept-item {
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .concept-item.placed {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(56, 142, 60, 0.1));
+            border-left-color: #4caf50;
+        }
+
+        /* Matching Game */
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .matching-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .matching-item {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .matching-item:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .matching-item.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .matching-item.matched {
+            border-color: #4caf50;
+            background: #c8e6c9;
+            cursor: default;
+        }
+
+        .game-stats {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .game-stats h3 {
+            margin: 10px 0;
+            font-size: 2em;
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+                AI Education Pal
+            </h1>
+            <p class="subtitle">Learn Smarter, Faster, and Have Fun Doing It!</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card upload-section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    Upload Your Study Material
+                </h2>
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p style="font-size: 1.3em; font-weight: 600; margin-bottom: 8px;">Drag & Drop your file here</p>
+                    <p style="font-size: 0.9em; color: #666;">or click to browse</p>
+                    <p style="font-size: 0.8em; color: #999; margin-top: 10px;">
+                        Supported: PDF, PPT, DOCX, Txt
+                    </p>
+                </div>
+                <input type="file" id="fileInput" accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.jpg,.jpeg,.png">
+                <button class="btn" onclick="document.getElementById('fileInput').click()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    Choose File
+                </button>
+                <div id="uploadedFile"></div>
+            </div>
+
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('summary')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Summary
+                    </button>
+                    <button class="tab" onclick="showTab('story')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        Story
+                    </button>
+                    <button class="tab" onclick="showTab('visuals')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        Visuals
+                    </button>
+                    <button class="tab" onclick="showTab('quiz')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="9 11 12 14 22 4"></polyline>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                        Quiz
+                    </button>
+                    <button class="tab" onclick="showTab('flashcards')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                            <polyline points="17 2 12 7 7 2"></polyline>
+                        </svg>
+                        Flashcards
+                    </button>
+                    <!-- <button class="tab" onclick="showTab('games')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M6 12h12"></path>
+                            <path d="M8 10v4"></path>
+                            <circle cx="16" cy="11" r="1"></circle>
+                            <circle cx="18" cy="13" r="1"></circle>
+                            <rect x="2" y="9" width="20" height="6" rx="3"></rect>
+                        </svg>
+                        Games
+                    </button> -->
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Processing your content...</p>
+                </div>
+
+                <div class="tab-content active" id="summary">
+                    <h2>Summary</h2>
+                    <div class="content-display" id="summaryContent">
+                        <p style="text-align: center; color: #999;">Upload a file to see the summary</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="story">
+                    <h2>Educational Story</h2>
+                    <div class="content-display" id="storyContent">
+                        <p style="text-align: center; color: #999;">Upload a file to see the story</p>
+                    </div>
+                    <div class="audio-controls" id="audioControls" style="display: none;">
+                        <button class="btn btn-success" onclick="playAudio()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Play
+                        </button>
+                        <button class="btn btn-secondary" onclick="pauseAudio()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="6" y="4" width="4" height="16"></rect>
+                                <rect x="14" y="4" width="4" height="16"></rect>
+                            </svg>
+                            Pause
+                        </button>
+                        <button class="btn" onclick="stopAudio()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            </svg>
+                            Stop
+                        </button>
+                    </div>
+                    <audio id="audioPlayer"></audio>
+                    <button class="btn" onclick="generateSpeech('story')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        Generate Audio Story
+                    </button>
+                </div>
+
+                <div class="tab-content" id="visuals">
+                    <h2>Educational Visuals</h2>
+
+                    <div class="visual-selector">
+                        <h3>Select Visual Type:</h3>
+                        <div class="visual-type-grid">
+                            <button class="visual-type-btn" data-type="flowchart"
+                                onclick="selectVisualType('flowchart', event)">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                    <line x1="6.5" y1="10" x2="6.5" y2="14"></line>
+                                    <line x1="17.5" y1="10" x2="17.5" y2="14"></line>
+                                </svg>
+                                Flowchart
+                            </button>
+
+                            <button class="visual-type-btn" data-type="mindmap"
+                                onclick="selectVisualType('mindmap', event)">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                    <circle cx="20" cy="4" r="2"></circle>
+                                    <circle cx="4" cy="20" r="2"></circle>
+                                    <circle cx="20" cy="20" r="2"></circle>
+                                    <line x1="9.5" y1="10.5" x2="5.5" y2="5.5"></line>
+                                    <line x1="14.5" y1="10.5" x2="18.5" y2="5.5"></line>
+                                    <line x1="9.5" y1="13.5" x2="5.5" y2="18.5"></line>
+                                    <line x1="14.5" y1="13.5" x2="18.5" y2="18.5"></line>
+                                </svg>
+                                Mind Map
+                            </button>
+
+                            <button class="visual-type-btn" data-type="timeline"
+                                onclick="selectVisualType('timeline', event)">
+                                <svg viewBox="0 0 24 24">
+                                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                                    <circle cx="6" cy="12" r="2"></circle>
+                                    <circle cx="12" cy="12" r="2"></circle>
+                                    <circle cx="18" cy="12" r="2"></circle>
+                                    <line x1="6" y1="10" x2="6" y2="4"></line>
+                                    <line x1="12" y1="14" x2="12" y2="20"></line>
+                                    <line x1="18" y1="10" x2="18" y2="4"></line>
+                                </svg>
+                                Timeline
+                            </button>
+
+                            <button class="visual-type-btn" data-type="everything"
+                                onclick="selectVisualType('everything', event)">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                                </svg>
+                                Everything
+                            </button>
+                        </div>
+
+                        <div style="text-align: center;">
+                            <button class="btn" onclick="generateVisualsWithType()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                                Generate Visuals
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="visual-results" id="visualsContent">
+                        <p style="text-align: center; color: #999;">Select a visual type and click Generate Visuals</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="quiz">
+                    <h2>Knowledge Quiz</h2>
+                    <div id="quizContent">
+                        <p style="text-align: center; color: #999;">Upload a file and start the quiz</p>
+                    </div>
+                    <button class="btn" onclick="generateQuiz()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="9 11 12 14 22 4"></polyline>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                        Generate Quiz
+                    </button>
+                </div>
+
+                <div class="tab-content" id="flashcards">
+                    <h2>Study Flashcards</h2>
+                    <div id="flashcardsContent">
+                        <p style="text-align: center; color: #999;">Upload a file to generate flashcards</p>
+                    </div>
+                    <button class="btn" onclick="generateFlashcards()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                            <polyline points="17 2 12 7 7 2"></polyline>
+                        </svg>
+                        Generate Flashcards
+                    </button>
+                </div>
+                <div class="tab-content" id="games">
+                    <h2>Learning Games</h2>
+
+                    <div class="game-selector">
+                        <h3>Select a Game:</h3>
+                        <div class="game-type-grid">
+                            <button class="game-type-btn" onclick="selectGame('word-puzzle')">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                                    <line x1="15" y1="3" x2="15" y2="21"></line>
+                                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                                    <line x1="3" y1="15" x2="21" y2="15"></line>
+                                </svg>
+                                Word Search
+                            </button>
+
+                            <button class="game-type-btn" onclick="selectGame('nqueens')">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polygon
+                                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                    </polygon>
+                                </svg>
+                                Concept Challenge
+                            </button>
+
+                            <button class="game-type-btn" onclick="selectGame('matching')">
+                                <svg viewBox="0 0 24 24">
+                                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                                    <line x1="3" y1="6" x2="3" y2="6"></line>
+                                    <line x1="3" y1="12" x2="3" y2="12"></line>
+                                    <line x1="3" y1="18" x2="3" y2="18"></line>
+                                </svg>
+                                Match Game
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="gameContent">
+                        <p style="text-align: center; color: #999;">Select a game type above to start playing!</p>
+                    </div>
+                </div>
+
+                <div class="modal-overlay" id="resultsModal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button class="modal-close" onclick="closeResultsModal()">&times;</button>
+                        </div>
+                        <div id="resultsContent"></div>
+                    </div>
+                </div>
+
+                <div class="visual-fullscreen-overlay" id="visualFullscreen">
+                    <button class="visual-fullscreen-close" onclick="closeVisualFullscreen()">&times;</button>
+                    <div class="visual-fullscreen-content" id="visualFullscreenContent"
+                        onclick="event.stopPropagation()">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.0/axios.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#e3f2fd',
+                primaryTextColor: '#000',
+                primaryBorderColor: '#1565c0',
+                secondaryColor: '#fff3e0',
+                secondaryTextColor: '#000',
+                secondaryBorderColor: '#e65100',
+                tertiaryColor: '#f3e5f5',
+                tertiaryTextColor: '#000',
+                tertiaryBorderColor: '#6a1b9a',
+                lineColor: '#424242',
+                background: '#ffffff',
+                mainBkg: '#e3f2fd',
+                secondBkg: '#fff3e0',
+                tertiaryBkg: '#f3e5f5',
+                border1: '#1565c0',
+                border2: '#e65100',
+                textColor: '#000',
+                fontSize: '22px',
+                fontFamily: 'Segoe UI, Tahoma, Geneva, Verdana, sans-serif',
+                nodeBorder: '#1565c0',
+                clusterBkg: '#e3f2fd',
+                clusterBorder: '#1565c0',
+                cScale0: '#e3f2fd',
+                cScale1: '#fff3e0',
+                cScale2: '#f3e5f5',
+                cScale3: '#e8f5e9',
+                cScale4: '#fce4ec',
+                cScale5: '#e0f2f1',
+                cScale6: '#fff9c4',
+                cScale7: '#ffe0b2',
+                cScale8: '#d1c4e9',
+                cScale9: '#c8e6c9',
+                cScale10: '#ffccbc',
+                cScale11: '#b2dfdb',
+                cScaleInv0: '#1565c0',
+                cScaleInv1: '#e65100',
+                cScaleInv2: '#6a1b9a',
+                cScaleInv3: '#2e7d32',
+                cScaleInv4: '#c2185b',
+                cScaleInv5: '#00796b',
+                cScaleInv6: '#f57f17',
+                cScaleInv7: '#e65100',
+                cScaleInv8: '#512da8',
+                cScaleInv9: '#388e3c',
+                cScaleInv10: '#d84315',
+                cScaleInv11: '#00796b',
+                cScaleLabel0: '#000',
+                cScaleLabel1: '#000',
+                cScaleLabel2: '#000',
+                cScaleLabel3: '#000',
+                cScaleLabel4: '#000',
+                cScaleLabel5: '#000',
+                cScaleLabel6: '#000',
+                cScaleLabel7: '#000',
+                cScaleLabel8: '#000',
+                cScaleLabel9: '#000',
+                cScaleLabel10: '#000',
+                cScaleLabel11: '#000',
+                pie1: '#e3f2fd',
+                pie2: '#fff3e0',
+                pie3: '#f3e5f5',
+                pie4: '#e8f5e9',
+                pie5: '#fce4ec',
+                pie6: '#e0f2f1',
+                pie7: '#fff9c4',
+                pie8: '#ffe0b2',
+                pie9: '#d1c4e9',
+                pie10: '#c8e6c9',
+                pie11: '#ffccbc',
+                pie12: '#b2dfdb'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 40,
+                nodeSpacing: 100,
+                rankSpacing: 100,
+                diagramPadding: 30
+            },
+            mindmap: {
+                useMaxWidth: true,
+                padding: 40,
+                maxNodeSizeX: 300,
+                maxNodeSizeY: 150,
+                fontSize: 24
+            },
+            timeline: {
+                useMaxWidth: true,
+                padding: 40,
+                fontSize: 20,
+                numberSectionStyles: 12,
+                disableMulticolor: false
+            }
+        });
+
+        let extractedText = '';
+        let currentQuiz = null;
+        let userAnswers = [];
+        let currentFlashcardIndex = 0;
+        let flashcardsData = [];
+        let quizResults = null;
+        let selectedVisualType = 'everything';
+        let allGeneratedVisuals = [];
+        let generatedVisualTypes = {};
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            event.target.closest('.tab').classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function selectVisualType(type, event) {
+            selectedVisualType = type;
+
+            document.querySelectorAll('.visual-type-btn')
+                .forEach(btn => btn.classList.remove('selected'));
+
+            event.currentTarget.classList.add('selected');
+
+            // 🔥 Special behavior for "Everything"
+            if (type === 'everything') {
+                if (allGeneratedVisuals.length > 0) {
+                    displayAllVisuals();
+                } else {
+                    document.getElementById('visualsContent').innerHTML = `
+                <p style="text-align: center; color: #999;">
+                    No visuals generated yet. Generate at least one visual type first.
+                </p>`;
+                    document.getElementById('visualsContent').classList.add('active');
+                }
+                return;
+            }
+
+            // Existing behavior for already-generated individual types
+            if (generatedVisualTypes[type]) {
+                displayVisualsForType(generatedVisualTypes[type], type);
+            }
+        }
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                handleFileUpload(file);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleFileUpload(file);
+            }
+        });
+
+        async function handleFileUpload(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            document.getElementById('loading').classList.add('active');
+
+            allGeneratedVisuals = [];
+            generatedVisualTypes = {};
+            document.querySelectorAll('.visual-type-btn').forEach(btn => btn.classList.remove('generated'));
+            document.getElementById('visualsContent').innerHTML = '<p style="text-align: center; color: #999;">Select a visual type and click Generate Visuals</p>';
+            document.getElementById('visualsContent').classList.remove('active');
+
+            try {
+                const response = await axios.post('/upload', formData);
+                extractedText = response.data.full_text;
+
+                document.getElementById('uploadedFile').innerHTML = `
+                    <p class="success-message">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        ${response.data.filename} uploaded successfully!
+                    </p>
+                `;
+
+                await generateContent();
+            } catch (error) {
+                alert('Error uploading file: ' + (error.response?.data?.error || error.message));
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        async function generateContent() {
+            if (!extractedText) {
+                alert('Please upload a file first');
+                return;
+            }
+
+            document.getElementById('loading').classList.add('active');
+
+            try {
+                const response = await axios.post('/generate-content', { text: extractedText });
+
+                const formattedSummary = response.data.summary.split('\n\n')
+                    .filter(p => p.trim())
+                    .map(p => `<p style="margin-bottom: 15px; line-height: 1.6; text-align: justify;">${p.trim()}</p>`)
+                    .join('');
+
+                const formattedStory = response.data.story.split('\n\n')
+                    .filter(p => p.trim())
+                    .map(p => `<p style="margin-bottom: 15px; line-height: 1.6; text-align: justify;">${p.trim()}</p>`)
+                    .join('');
+
+                document.getElementById('summaryContent').innerHTML = formattedSummary;
+                document.getElementById('storyContent').innerHTML = formattedStory;
+            } catch (error) {
+                alert('Error generating content: ' + (error.response?.data?.error || error.message));
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        async function generateSpeech(type) {
+            const text = type === 'summary'
+                ? document.getElementById('summaryContent').innerText
+                : document.getElementById('storyContent').innerText;
+
+            if (!text || text.includes('Upload a file')) {
+                alert('Please generate content first');
+                return;
+            }
+
+            document.getElementById('loading').classList.add('active');
+
+            try {
+                const response = await axios.post('/generate-audio', { text });
+
+                const audioPlayer = document.getElementById('audioPlayer');
+                audioPlayer.src = response.data.audio_url;
+                document.getElementById('audioControls').style.display = 'flex';
+            } catch (error) {
+                alert('Error generating audio: ' + (error.response?.data?.error || error.message));
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        function playAudio() {
+            document.getElementById('audioPlayer').play();
+        }
+
+        function pauseAudio() {
+            document.getElementById('audioPlayer').pause();
+        }
+
+        function stopAudio() {
+            const player = document.getElementById('audioPlayer');
+            player.pause();
+            player.currentTime = 0;
+        }
+
+        async function generateVisualsWithType() {
+            if (!extractedText) {
+                alert('Please upload a file first');
+                return;
+            }
+
+            if (selectedVisualType === 'everything') {
+                if (allGeneratedVisuals.length === 0) {
+                    alert('No visuals generated yet. Please generate some visuals first by selecting a specific type.');
+                    return;
+                }
+                displayAllVisuals();
+                return;
+            }
+
+            if (generatedVisualTypes[selectedVisualType]) {
+                displayVisualsForType(generatedVisualTypes[selectedVisualType], selectedVisualType);
+                return;
+            }
+
+            document.getElementById('loading').classList.add('active');
+
+            try {
+                const response = await axios.post('/generate-visuals', {
+                    text: extractedText,
+                    visual_type: selectedVisualType
+                });
+
+                generatedVisualTypes[selectedVisualType] = response.data.visuals;
+
+                for (const visual of response.data.visuals) {
+                    allGeneratedVisuals.push({
+                        ...visual,
+                        generatedType: selectedVisualType
+                    });
+                }
+
+                const typeBtn = document.querySelector(`[data-type="${selectedVisualType}"]`);
+                if (typeBtn) {
+                    typeBtn.classList.add('generated');
+                }
+
+                displayVisualsForType(response.data.visuals, selectedVisualType);
+            } catch (error) {
+                alert('Error generating visuals: ' + (error.response?.data?.error || error.message));
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        async function displayVisualsForType(visuals, typeName = null) {
+            let html = '';
+            let mermaidCounter = 0;
+            let visualCount = 0;
+
+            if (typeName && typeName !== 'everything') {
+                html += `<div style="margin-bottom: 20px; text-align: center;"><h3 style="color: #667eea;">${typeName.charAt(0).toUpperCase() + typeName.slice(1)} Visuals</h3></div>`;
+            }
+
+            for (const visual of visuals) {
+                const visualType = (visual.type || 'Visual').toUpperCase();
+                visualCount++;
+
+                html += `
+                    <div class="visual-card">
+                        <span class="visual-type-badge">${visualType}</span>
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            </svg>
+                            ${visual.title || 'Visual Concept'}
+                        </h3>
+                        <p style="margin: 10px 0;"><strong>Description:</strong> ${visual.description || ''}</p>
+                        <p style="margin: 10px 0;"><strong>Key Elements:</strong> ${visual.key_elements || ''}</p>
+                        <p style="margin: 10px 0;"><strong>Purpose:</strong> ${visual.purpose || ''}</p>
+                `;
+
+                if (visual.mermaid_code) {
+                    const diagramId = `mermaid-${mermaidCounter++}`;
+                    const isFlowchart = visualType.includes('FLOWCHART');
+                    const zoomClass = isFlowchart ? '' : 'zoomable';
+                    const zoomHandler = isFlowchart ? '' : 'onclick="openVisualFullscreen(this)"';
+
+                    html += `
+                        <div class="mermaid-container ${zoomClass}" ${zoomHandler}>
+                            <div class="mermaid" id="${diagramId}">
+                                ${visual.mermaid_code}
+                            </div>
+                        </div>
+                    `;
+                } else if (visual.image_url) {
+                    html += `
+                        <div class="visual-image">
+                            <img src="${visual.image_url}" alt="${visual.title || 'Visual'}">
+                            <p style="font-size: 0.9em; color: #666; margin-top: 8px;">${visual.image_prompt || ''}</p>
+                        </div>
+                    `;
+                }
+
+                html += `</div>`;
+            }
+
+            if (html && visualCount > 0) {
+                document.getElementById('visualsContent').innerHTML = html;
+                document.getElementById('visualsContent').classList.add('active');
+
+                if (mermaidCounter > 0) {
+                    await mermaid.run({
+                        querySelector: '.mermaid'
+                    });
+                }
+            } else {
+                const displayTypeName = typeName || selectedVisualType;
+                document.getElementById('visualsContent').innerHTML = `<p style="text-align: center; color: #999;">No ${displayTypeName} generated. Try uploading more detailed content or select a different visual type.</p>`;
+                document.getElementById('visualsContent').classList.add('active');
+            }
+        }
+
+        async function displayAllVisuals() {
+            let html = '<div style="margin-bottom: 20px; text-align: center;"><h3 style="color: #667eea;">All Generated Visuals</h3></div>';
+            let mermaidCounter = 0;
+
+            for (const visual of allGeneratedVisuals) {
+                const visualType = (visual.type || 'Visual').toUpperCase();
+
+                html += `
+                    <div class="visual-card">
+                        <span class="visual-type-badge">${visualType}</span>
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            </svg>
+                            ${visual.title || 'Visual Concept'}
+                        </h3>
+                        <p style="margin: 10px 0;"><strong>Description:</strong> ${visual.description || ''}</p>
+                        <p style="margin: 10px 0;"><strong>Key Elements:</strong> ${visual.key_elements || ''}</p>
+                        <p style="margin: 10px 0;"><strong>Purpose:</strong> ${visual.purpose || ''}</p>
+                `;
+
+                if (visual.mermaid_code) {
+                    const diagramId = `mermaid-all-${mermaidCounter++}`;
+                    const isFlowchart = visualType.includes('FLOWCHART');
+                    const zoomClass = isFlowchart ? '' : 'zoomable';
+                    const zoomHandler = isFlowchart ? '' : 'onclick="openVisualFullscreen(this)"';
+
+                    html += `
+                        <div class="mermaid-container ${zoomClass}" ${zoomHandler}>
+                            <div class="mermaid" id="${diagramId}">
+                                ${visual.mermaid_code}
+                            </div>
+                        </div>
+                    `;
+                } else if (visual.image_url) {
+                    html += `
+                        <div class="visual-image">
+                            <img src="${visual.image_url}" alt="${visual.title || 'Visual'}">
+                            <p style="font-size: 0.9em; color: #666; margin-top: 8px;">${visual.image_prompt || ''}</p>
+                        </div>
+                    `;
+                }
+
+                html += `</div>`;
+            }
+
+            document.getElementById('visualsContent').innerHTML = html;
+            document.getElementById('visualsContent').classList.add('active');
+
+            if (mermaidCounter > 0) {
+                await mermaid.run({
+                    querySelector: '.mermaid'
+                });
+            }
+        }
+
+        async function generateQuiz() {
+            if (!extractedText) {
+                alert('Please upload a file first');
+                return;
+            }
+
+            document.getElementById('loading').classList.add('active');
+
+            try {
+                const response = await axios.post('/generate-quiz', {
+                    text: extractedText,
+                    num_questions: 15
+                });
+
+                currentQuiz = response.data.questions;
+                userAnswers = new Array(currentQuiz.length).fill(null);
+                quizResults = null;
+                displayQuiz();
+            } catch (error) {
+                alert('Error generating quiz: ' + (error.response?.data?.error || error.message));
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        function displayQuiz() {
+            let html = '<div>';
+            currentQuiz.forEach((q, index) => {
+                html += `
+                    <div class="quiz-question">
+                        <h4>Question ${index + 1}: ${q.question}</h4>
+                        <div>
+                `;
+
+                Object.entries(q.options).forEach(([key, value]) => {
+                    html += `
+                        <div class="quiz-option" onclick="selectAnswer(${index}, '${key}')">
+                            ${key}) ${value}
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            html += '<button class="btn" onclick="submitQuiz()">Submit Quiz</button>';
+            html += '<button class="btn btn-secondary" onclick="showResults()" id="showResultsBtn" style="display: none;">Show Results</button>';
+
+            document.getElementById('quizContent').innerHTML = html;
+        }
+
+        function selectAnswer(questionIndex, answer) {
+            userAnswers[questionIndex] = answer;
+
+            const options = document.querySelectorAll(`.quiz-question:nth-child(${questionIndex + 1}) .quiz-option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            event.target.classList.add('selected');
+        }
+
+        async function submitQuiz() {
+            if (userAnswers.includes(null)) {
+                alert('Please answer all questions before submitting');
+                return;
+            }
+
+            document.getElementById('loading').classList.add('active');
+
+            try {
+                const response = await axios.post('/evaluate-quiz', {
+                    questions: currentQuiz,
+                    answers: userAnswers
+                });
+
+                quizResults = response.data;
+                document.getElementById('showResultsBtn').style.display = 'inline-flex';
+                alert('Quiz submitted successfully! Click "Show Results" to view your score.');
+            } catch (error) {
+                alert('Error evaluating quiz: ' + (error.response?.data?.error || error.message));
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        function createEmojiRain(emoji, duration = 3000) {
+            const container = document.createElement('div');
+            container.className = 'emoji-rain';
+            document.body.appendChild(container);
+
+            const emojiCount = 50;
+            const emojis = [];
+
+            for (let i = 0; i < emojiCount; i++) {
+                const emojiEl = document.createElement('div');
+                emojiEl.className = 'emoji-particle';
+                emojiEl.textContent = emoji;
+                emojiEl.style.left = Math.random() * 100 + '%';
+                emojiEl.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                emojiEl.style.animationDelay = (Math.random() * 0.5) + 's';
+                emojiEl.style.fontSize = (Math.random() * 30 + 30) + 'px';
+
+                container.appendChild(emojiEl);
+                emojis.push(emojiEl);
+            }
+
+            setTimeout(() => {
+                container.remove();
+            }, duration);
+        }
+
+        function showResults() {
+            if (!quizResults) {
+                alert('Please submit the quiz first');
+                return;
+            }
+
+            displayQuizResults(quizResults);
+        }
+
+        function displayQuizResults(results) {
+            const score = results.score;
+            let colorClass = 'green';
+            let emoji = '🎉';
+            let message = 'Excellent! You did great!';
+
+            if (score < 33) {
+                colorClass = 'red';
+                emoji = '⚠️';
+                message = 'You need to study harder!';
+            } else if (score >= 33 && score < 61) {
+                colorClass = 'yellow';
+                emoji = '📚';
+                message = 'Good effort! Keep studying!';
+            } else if (score >= 61 && score <= 80) {
+                colorClass = 'orange';
+                emoji = '👍';
+                message = 'Well done! Almost there!';
+            }
+
+            createEmojiRain(emoji, 3000);
+
+            let html = `
+                <div class="score-display ${colorClass}">
+                    <h2>${emoji} ${results.score.toFixed(1)}%</h2>
+                    <p style="font-size: 1.5em;">${message}</p>
+                    <p style="font-size: 1.2em; margin-top: 10px;">You got ${results.correct} out of ${results.total} questions correct!</p>
+                </div>
+                <div style="margin: 20px 0;">
+                    <h3 style="color: #667eea;">💡 Areas for Improvement:</h3>
+                    <div style="text-align: left; max-width: 600px; margin: 0 auto; line-height: 1.8;">
+                        ${results.suggestions.split('\n').filter(line => line.trim()).map(line => {
+                const trimmed = line.trim();
+                const isBullet = /^[•\-\*]/.test(trimmed) || /^\d+\./.test(trimmed);
+
+                if (isBullet) {
+                    let content = trimmed.replace(/^[•\-\*]\s*/, '').replace(/^\d+\.\s*/, '');
+                    content = content.replace(/\*\*/g, '');
+                    content = content.replace(/^([^:]+):/, '<strong>$1:</strong>');
+
+                    return `<p style="margin: 10px 0; padding-left: 20px; position: relative;">
+                                    <span style="position: absolute; left: 0;">•</span>
+                                    ${content}
+                                </p>`;
+                } else {
+                    let content = trimmed.replace(/\*\*/g, '');
+                    content = content.replace(/^([^:]+):/, '<strong>$1:</strong>');
+                    return `<p style="margin: 10px 0;">${content}</p>`;
+                }
+            }).join('')}
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn" onclick="closeResultsModal()">Close</button>
+                    <button class="btn btn-secondary" onclick="closeResultsModal(); generateQuiz();">Try Again</button>
+                </div>
+            `;
+
+            document.getElementById('resultsContent').innerHTML = html;
+            document.getElementById('resultsModal').classList.add('active');
+        }
+
+        function closeResultsModal() {
+            document.getElementById('resultsModal').classList.remove('active');
+        }
+
+        async function generateFlashcards() {
+            if (!extractedText) {
+                alert('Please upload a file first');
+                return;
+            }
+
+            document.getElementById('loading').classList.add('active');
+
+            try {
+                const response = await axios.post('/generate-flashcards', { text: extractedText });
+                flashcardsData = response.data.flashcards;
+                currentFlashcardIndex = 0;
+                displayFlashcards();
+            } catch (error) {
+                alert('Error generating flashcards: ' + (error.response?.data?.error || error.message));
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        function displayFlashcards() {
+            if (flashcardsData.length === 0) return;
+
+            const card = flashcardsData[currentFlashcardIndex];
+
+            let html = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <p>Card ${currentFlashcardIndex + 1} of ${flashcardsData.length}</p>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p>${card.front}</p>
+                            <span class="flip-hint">Click to flip</span>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>${card.back}</p>
+                            <span class="flip-hint">Click to flip</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="previousCard()" ${currentFlashcardIndex === 0 ? 'disabled' : ''}>
+                        ← Previous
+                    </button>
+                    <button class="btn" onclick="nextCard()" ${currentFlashcardIndex === flashcardsData.length - 1 ? 'disabled' : ''}>
+                        Next →
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('flashcardsContent').innerHTML = html;
+        }
+
+        function previousCard() {
+            if (currentFlashcardIndex > 0) {
+                currentFlashcardIndex--;
+                displayFlashcards();
+            }
+        }
+
+        function nextCard() {
+            if (currentFlashcardIndex < flashcardsData.length - 1) {
+                currentFlashcardIndex++;
+                displayFlashcards();
+            }
+        }
+
+        document.getElementById('resultsModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeResultsModal();
+            }
+        });
+
+        function openVisualFullscreen(element) {
+            const fullscreenOverlay = document.getElementById('visualFullscreen');
+            const fullscreenContent = document.getElementById('visualFullscreenContent');
+
+            const clone = element.cloneNode(true);
+            clone.classList.add('mermaid-container-fullscreen');
+            clone.onclick = null;
+
+            fullscreenContent.innerHTML = '';
+            fullscreenContent.appendChild(clone);
+
+            fullscreenOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVisualFullscreen() {
+            const fullscreenOverlay = document.getElementById('visualFullscreen');
+            fullscreenOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('visualFullscreen').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeVisualFullscreen();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeVisualFullscreen();
+            }
+        });
+        // Game State
+        let currentGame = null;
+        let gameData = null;
+        let selectedCells = [];
+        let nqueensBoard = [];
+        let matchingSelected = null;
+        let matchingPairs = [];
+
+        function selectGame(gameType) {
+
+            // SAME GAME → just switch view
+            if (gameState.activeGame === gameType) {
+                renderGame(gameType);
+                return;
+            }
+
+            gameState.activeGame = gameType;
+
+            // GAME ALREADY GENERATED → restore
+            if (gameState.games[gameType]) {
+                renderGame(gameType);
+                return;
+            }
+
+            // FIRST TIME → generate once
+            generateGame(gameType);
+        }
+        function generateGame(gameType) {
+            if (!extractedText) {
+                alert("Upload a file first");
+                return;
+            }
+
+            document.getElementById('loading')?.classList.add('active');
+            let gameData;
+            switch (gameType) {
+                case 'word-puzzle':
+                    gameData = createWordSearch();
+                    break;
+                case 'nqueens':
+                    gameData = createConceptChallenge();
+                    break;
+                case 'matching':
+                    gameData = createMatchingGame();
+                    break;
+                default:
+                    return;
+            }
+
+            // 🔒 CACHE GAME
+            gameState.games[gameType] = gameData;
+            renderGame(gameType);
+            document.getElementById('loading')?.classList.remove('active');
+        }
+
+        function renderGame(gameType) {
+            const game = gameState.games[gameType];
+            if (!game) return;
+
+            const container = document.getElementById('gameContent');
+            container.innerHTML = game.html;
+
+            if (game.onLoad) game.onLoad();
+        }
+
+        async function generateWordPuzzle() {
+            try {
+                const response = await axios.post('/generate-word-puzzle', { text: extractedText });
+                gameData = response.data;
+                displayWordPuzzle(gameData);
+            } catch (error) {
+                alert('Error generating word puzzle: ' + (error.response?.data?.error || error.message));
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        function displayWordPuzzle(data) {
+            const grid = data.grid;
+            const size = data.grid_size;
+
+            let html = `
+        <div style="text-align: center;">
+            <h3>${data.title}</h3>
+            <p>Find all the words hidden in the grid!</p>
+            
+            <div class="word-search-grid" style="grid-template-columns: repeat(${size}, 35px);">
+    `;
+
+            for (let i = 0; i < size; i++) {
+                for (let j = 0; j < size; j++) {
+                    html += `<div class="word-search-cell" data-row="${i}" data-col="${j}" 
+                     onmousedown="startWordSelection(${i}, ${j})"
+                     onmouseenter="continueWordSelection(${i}, ${j})"
+                     onmouseup="endWordSelection()">${grid[i][j]}</div>`;
+                }
+            }
+
+            html += `
+            </div>
+            
+            <div class="game-stats">
+                <h3 id="wordsFound">0 / ${data.words.length}</h3>
+                <p>Words Found</p>
+            </div>
+            
+            <div class="word-list">
+    `;
+
+            data.words.forEach(word => {
+                const hint = data.hints[word] || '';
+                html += `
+            <div class="word-item" id="word-${word.toLowerCase()}">
+                <strong>${word.toUpperCase()}</strong>
+                ${hint ? `<br><small>${hint}</small>` : ''}
+            </div>
+        `;
+            });
+
+            html += `
+            </div>
+            
+            <div class="game-controls">
+                <button class="btn" onclick="generateWordPuzzle()">New Puzzle</button>
+                <button class="btn btn-secondary" onclick="showWordPuzzleHint()">Hint</button>
+            </div>
+        </div>
+    `;
+
+            document.getElementById('gameContent').innerHTML = html;
+            selectedCells = [];
+            gameData.foundWords = [];
+        }
+
+        let isSelecting = false;
+
+        function startWordSelection(row, col) {
+            isSelecting = true;
+            selectedCells = [[row, col]];
+            updateWordSelection();
+        }
+
+        function continueWordSelection(row, col) {
+            if (isSelecting) {
+                selectedCells.push([row, col]);
+                updateWordSelection();
+            }
+        }
+
+        function endWordSelection() {
+            isSelecting = false;
+            checkWordFound();
+            selectedCells = [];
+            updateWordSelection();
+        }
+
+        function updateWordSelection() {
+            document.querySelectorAll('.word-search-cell').forEach(cell => {
+                cell.classList.remove('selected');
+            });
+
+            selectedCells.forEach(([row, col]) => {
+                const cell = document.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+                if (cell && !cell.classList.contains('found')) {
+                    cell.classList.add('selected');
+                }
+            });
+        }
+
+        function checkWordFound() {
+            if (selectedCells.length < 3) return;
+
+            const word = selectedCells.map(([row, col]) =>
+                gameData.grid[row][col]
+            ).join('');
+
+            const wordLower = word.toLowerCase();
+            const wordReversed = word.split('').reverse().join('').toLowerCase();
+
+            if (gameData.words.some(w => w.toLowerCase() === wordLower || w.toLowerCase() === wordReversed)) {
+                const foundWord = gameData.words.find(w =>
+                    w.toLowerCase() === wordLower || w.toLowerCase() === wordReversed
+                );
+
+                if (!gameData.foundWords.includes(foundWord.toLowerCase())) {
+                    gameData.foundWords.push(foundWord.toLowerCase());
+
+                    // Mark cells as found
+                    selectedCells.forEach(([row, col]) => {
+                        const cell = document.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+                        cell.classList.add('found');
+                        cell.classList.remove('selected');
+                    });
+
+                    // Mark word as found
+                    document.getElementById(`word-${foundWord.toLowerCase()}`).classList.add('found');
+
+                    // Update count
+                    document.getElementById('wordsFound').textContent =
+                        `${gameData.foundWords.length} / ${gameData.words.length}`;
+
+                    // Check if all found
+                    if (gameData.foundWords.length === gameData.words.length) {
+                        setTimeout(() => {
+                            createEmojiRain('🎉', 3000);
+                            alert('🎉 Congratulations! You found all the words!');
+                        }, 300);
+                    }
+                }
+            }
+        }
+
+        function showWordPuzzleHint() {
+            const unfound = gameData.words.filter(w => !gameData.foundWords.includes(w.toLowerCase()));
+            if (unfound.length > 0) {
+                const hint = gameData.hints[unfound[0]] || unfound[0];
+                alert(`Hint: Look for "${hint}"`);
+            }
+        }
+
+        async function generateNQueens() {
+            try {
+                const response = await axios.post('/generate-nqueens', { text: extractedText });
+                gameData = response.data;
+                displayNQueens(gameData);
+            } catch (error) {
+                alert('Error generating N-Queens challenge: ' + (error.response?.data?.error || error.message));
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        function displayNQueens(data) {
+            const size = data.board_size;
+            nqueensBoard = Array(size).fill().map(() => Array(size).fill(0));
+
+            let html = `
+        <div style="text-align: center;">
+            <h3>${data.title}</h3>
+            <p>${data.learning_goal}</p>
+            <p style="margin: 15px 0;"><strong>Challenge:</strong> Place all 8 concepts on the board so none conflict (same row, column, or diagonal)</p>
+            
+            <div class="nqueens-board" style="grid-template-columns: repeat(${size}, 60px);">
+    `;
+
+            for (let i = 0; i < size; i++) {
+                for (let j = 0; j < size; j++) {
+                    const colorClass = (i + j) % 2 === 0 ? 'white' : 'black';
+                    html += `<div class="nqueens-cell ${colorClass}" data-row="${i}" data-col="${j}" 
+                     onclick="toggleQueen(${i}, ${j})"></div>`;
+                }
+            }
+
+            html += `
+            </div>
+            
+            <div class="game-stats">
+                <h3 id="queensPlaced">0 / ${size}</h3>
+                <p>Concepts Placed</p>
+            </div>
+            
+            <div class="concept-list">
+    `;
+
+            data.concepts.forEach((concept, idx) => {
+                html += `
+            <div class="concept-item" id="concept-${idx}">
+                <strong>${concept.term}</strong>
+                <p style="margin-top: 5px; font-size: 0.9em;">${concept.description}</p>
+            </div>
+        `;
+            });
+
+            html += `
+            </div>
+            
+            <div class="game-controls">
+                <button class="btn" onclick="checkNQueensSolution()">Check Solution</button>
+                <button class="btn btn-secondary" onclick="resetNQueens()">Reset</button>
+                <button class="btn" onclick="showNQueensHint()">Show Hint</button>
+            </div>
+        </div>
+    `;
+
+            document.getElementById('gameContent').innerHTML = html;
+        }
+
+        function toggleQueen(row, col) {
+            const cell = document.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+
+            if (nqueensBoard[row][col] === 1) {
+                // Remove queen
+                nqueensBoard[row][col] = 0;
+                cell.textContent = '';
+
+                // Update concept status
+                const conceptIdx = parseInt(cell.dataset.concept);
+                if (!isNaN(conceptIdx)) {
+                    document.getElementById(`concept-${conceptIdx}`).classList.remove('placed');
+                    delete cell.dataset.concept;
+                }
+            } else {
+                // Find next unplaced concept
+                const placedCount = nqueensBoard.flat().filter(x => x === 1).length;
+                if (placedCount >= gameData.board_size) {
+                    alert('All concepts already placed! Remove one first.');
+                    return;
+                }
+
+                // Add queen
+                nqueensBoard[row][col] = 1;
+                cell.textContent = '♛';
+                cell.dataset.concept = placedCount;
+
+                // Mark concept as placed
+                document.getElementById(`concept-${placedCount}`).classList.add('placed');
+            }
+
+            // Update counter
+            const placed = nqueensBoard.flat().filter(x => x === 1).length;
+            document.getElementById('queensPlaced').textContent = `${placed} / ${gameData.board_size}`;
+        }
+
+        async function checkNQueensSolution() {
+            const placed = nqueensBoard.flat().filter(x => x === 1).length;
+
+            if (placed !== gameData.board_size) {
+                alert(`Place all ${gameData.board_size} concepts first!`);
+                return;
+            }
+
+            try {
+                const response = await axios.post('/verify-nqueens', { board: nqueensBoard });
+
+                if (response.data.valid) {
+                    createEmojiRain('🎉', 3000);
+                    alert('🎉 Perfect! You\'ve mastered all the concepts!');
+                } else {
+                    // Show conflicts
+                    highlightConflicts();
+                    alert('❌ There are conflicts. Check the highlighted positions!');
+                }
+            } catch (error) {
+                alert('Error checking solution: ' + error.message);
+            }
+        }
+
+        function highlightConflicts() {
+            document.querySelectorAll('.nqueens-cell').forEach(cell => {
+                cell.classList.remove('error');
+            });
+
+            for (let i = 0; i < nqueensBoard.length; i++) {
+                for (let j = 0; j < nqueensBoard[i].length; j++) {
+                    if (nqueensBoard[i][j] === 1) {
+                        // Check for conflicts
+                        for (let k = 0; k < nqueensBoard.length; k++) {
+                            for (let l = 0; l < nqueensBoard[k].length; l++) {
+                                if (nqueensBoard[k][l] === 1 && (k !== i || l !== j)) {
+                                    // Same row, column, or diagonal
+                                    if (k === i || l === j || Math.abs(k - i) === Math.abs(l - j)) {
+                                        document.querySelector(`[data-row="${i}"][data-col="${j}"]`).classList.add('error');
+                                        document.querySelector(`[data-row="${k}"][data-col="${l}"]`).classList.add('error');
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        function resetNQueens() {
+            nqueensBoard = Array(gameData.board_size).fill().map(() => Array(gameData.board_size).fill(0));
+            document.querySelectorAll('.nqueens-cell').forEach(cell => {
+                cell.textContent = '';
+                cell.classList.remove('error');
+                delete cell.dataset.concept;
+            });
+            document.querySelectorAll('.concept-item').forEach(item => {
+                item.classList.remove('placed');
+            });
+            document.getElementById('queensPlaced').textContent = `0 / ${gameData.board_size}`;
+        }
+
+        function showNQueensHint() {
+            if (gameData.hint_sequence && gameData.hint_sequence.length > 0) {
+                const placed = nqueensBoard.flat().filter(x => x === 1).length;
+                if (placed < gameData.hint_sequence.length) {
+                    const hint = gameData.hint_sequence[placed];
+                    alert(`💡 ${hint.hint}`);
+                }
+            }
+        }
+
+        async function generateMatching() {
+            try {
+                const response = await axios.post('/generate-matching', { text: extractedText });
+                gameData = response.data;
+                displayMatching(gameData);
+            } catch (error) {
+                alert('Error generating matching game: ' + (error.response?.data?.error || error.message));
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        function displayMatching(data) {
+            matchingSelected = null;
+            matchingPairs = [];
+
+            let html = `
+        <div style="text-align: center;">
+            <h3>${data.title}</h3>
+            <p>${data.instructions}</p>
+            
+            <div class="game-stats">
+                <h3 id="pairsMatched">0 / ${data.pairs.length}</h3>
+                <p>Pairs Matched</p>
+            </div>
+            
+            <div class="matching-container">
+                <div class="matching-column">
+    `;
+
+            data.pairs.forEach((pair, idx) => {
+                html += `
+            <div class="matching-item" data-left="${idx}" onclick="selectLeft(${idx})">
+                ${pair.left}
+            </div>
+        `;
+            });
+
+            html += `
+                </div>
+                <div class="matching-column">
+    `;
+
+            data.shuffled_right.forEach((item, idx) => {
+                html += `
+            <div class="matching-item" data-right="${idx}" onclick="selectRight(${idx}, '${item}')">
+                ${item}
+            </div>
+        `;
+            });
+
+            html += `
+                </div>
+            </div>
+            
+            <div class="game-controls">
+                <button class="btn" onclick="generateMatching()">New Game</button>
+            </div>
+        </div>
+    `;
+
+            document.getElementById('gameContent').innerHTML = html;
+        }
+
+        function selectLeft(idx) {
+            if (matchingPairs.includes(idx)) return;
+
+            document.querySelectorAll('[data-left]').forEach(el => el.classList.remove('selected'));
+            document.querySelector(`[data-left="${idx}"]`).classList.add('selected');
+
+            matchingSelected = { type: 'left', idx: idx };
+        }
+
+        function selectRight(idx, item) {
+            const rightItems = document.querySelectorAll('[data-right]');
+            if (rightItems[idx].classList.contains('matched')) return;
+
+            document.querySelectorAll('[data-right]').forEach(el => el.classList.remove('selected'));
+            document.querySelector(`[data-right="${idx}"]`).classList.add('selected');
+
+            if (matchingSelected && matchingSelected.type === 'left') {
+                checkMatch(matchingSelected.idx, idx, item);
+            }
+        }
+
+        function checkMatch(leftIdx, rightIdx, rightItem) {
+            const correctRight = gameData.pairs[leftIdx].right;
+
+            if (rightItem === correctRight) {
+                // Correct match!
+                matchingPairs.push(leftIdx);
+
+                document.querySelector(`[data-left="${leftIdx}"]`).classList.add('matched');
+                document.querySelector(`[data-right="${rightIdx}"]`).classList.add('matched');
+
+                document.getElementById('pairsMatched').textContent =
+                    `${matchingPairs.length} / ${gameData.pairs.length}`;
+
+                if (matchingPairs.length === gameData.pairs.length) {
+                    setTimeout(() => {
+                        createEmojiRain('🎉', 3000);
+                        alert('🎉 Perfect! You matched all concepts!');
+                    }, 300);
+                }
+            } else {
+                // Wrong match
+                setTimeout(() => {
+                    document.querySelectorAll('.matching-item').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                }, 500);
+            }
+            matchingSelected = null;
+        }
+    </script>
+</body>
+
+</html>
